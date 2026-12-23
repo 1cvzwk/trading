@@ -1,0 +1,20 @@
+@profile: rsi
+rsi_len: 14
+oversold: 35
+overbought: 65
+
+# Entry Logic
+LONG:
+  - RSI(14) crosses above 35
+  - close > open
+
+SHORT:
+  - RSI(14) crosses below 65
+  - close < open
+
+# Exit Logic
+EXIT_LONG:
+  - RSI(14) crosses above 65 OR profit > 0.5% OR stop_loss > 0.25%
+
+EXIT_SHORT:
+  - RSI(14) crosses below 35 OR profit > 0.5% OR stop_loss > 0.25%

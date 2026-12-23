@@ -1,0 +1,24 @@
+// Complete, clean, zero-placeholder logic strategy
+// @profile:rsi
+// Parameters: rsi_len = 14, oversold = 35.0, overbought = 65.0, fast_len = 5, slow_len = 20, atr_len = 14
+
+Profile: High-Precision RSI Mean Reversion with Trend Filter
+
+Long Entry:
+  - Exponential Moving Average (Fast, length 5) is strictly greater than Exponential Moving Average (Slow, length 20) confirming short-term upward momentum
+  - Relative Strength Index (length 14) crosses below or is less than or equal to 35.0 (Oversold condition in an uptrend)
+  - Current 1-minute Volume is greater than the Simple Moving Average of Volume (length 20)
+
+Short Entry:
+  - Exponential Moving Average (Fast, length 5) is strictly less than Exponential Moving Average (Slow, length 20) confirming short-term downward momentum
+  - Relative Strength Index (length 14) crosses above or is greater than or equal to 65.0 (Overbought condition in a downtrend)
+  - Current 1-minute Volume is greater than the Simple Moving Average of Volume (length 20)
+
+Filters:
+  - Volume confirmation required: Volume > Volume SMA(20)
+  - Execution strictly on closed 1-minute candles to prevent repainting
+
+Risk & Exit:
+  - Profit Target: Entry Price plus/minus (ATR(length 14) multiplied by 1.5)
+  - Stop Loss: Entry Price minus/plus (ATR(length 14) multiplied by 1.0)
+  - Maximum Hold Time: Exit immediately if trade remains open after 10 bars

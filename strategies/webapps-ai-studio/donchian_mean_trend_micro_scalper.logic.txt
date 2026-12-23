@@ -1,0 +1,22 @@
+@profile: rsi
+rsi_len: 14
+oversold: 38
+overbought: 62
+
+RULE 1: LONG ENTRY
+WHEN rsi(close, rsi_len) < oversold 
+AND close > moving_average(close, 200)
+AND volume > moving_average(volume, 20)
+THEN BUY
+
+RULE 2: SHORT ENTRY
+WHEN rsi(close, rsi_len) > overbought 
+AND close < moving_average(close, 200)
+AND volume > moving_average(volume, 20)
+THEN SELL
+
+RULE 3: EXIT LONG
+WHEN rsi(close, rsi_len) >= 50 OR close < entry_price * 0.992 OR close > entry_price * 1.010
+
+RULE 4: EXIT SHORT
+WHEN rsi(close, rsi_len) <= 50 OR close > entry_price * 1.008 OR close < entry_price * 0.990

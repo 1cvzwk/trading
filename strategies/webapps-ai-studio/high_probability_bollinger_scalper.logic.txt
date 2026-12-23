@@ -1,0 +1,9 @@
+// Complete, clean, zero-placeholder logic strategy
+// Include @profile:rsi
+// Include numeric parameters like rsi_len = 14, oversold = 40, overbought = 60, fast_len = 50, slow_len = 200
+
+Profile: RSI Mean Reversion Scalp with Trend Filter
+Long Entry: RSI (len = 14) crosses strictly above the oversold threshold of 40.0 AND Close price is strictly greater than the 200-period Exponential Moving Average (slow_len = 200) to ensure macro upward momentum.
+Short Entry: RSI (len = 14) crosses strictly below the overbought threshold of 60.0 AND Close price is strictly less than the 200-period Exponential Moving Average (slow_len = 200) to ensure macro downward momentum.
+Filters: Fast Exponential Moving Average (fast_len = 50) must be aligned with the 200-period Exponential Moving Average (slow_len = 200). Longs only when fast EMA > slow EMA, shorts only when fast EMA < slow EMA.
+Risk & Exit: Fixed take profit at 1.5% from entry price and strict stop loss at 1.0% from entry price. Maximum holding time capped at 3 candles to eliminate prolonged exposure and restrict maximum drawdown well below 40%.

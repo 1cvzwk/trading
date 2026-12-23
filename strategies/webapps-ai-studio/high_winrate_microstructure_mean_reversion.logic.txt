@@ -1,0 +1,24 @@
+// Complete, clean, zero-placeholder logic strategy
+// Include @profile:zscore
+// Include numeric parameters like period = 50, z_thresh = 2.2, atr_len = 14, vol_len = 30, tp_mult = 2.5, sl_mult = 1.0
+
+Profile: zscore
+
+Long Entry: 
+  Condition 1: Rolling 50-period Z-Score of daily close is less than -2.2
+  Condition 2: Current daily volume is greater than 30-period average volume
+  Condition 3: 14-period ATR is greater than its 10-period moving average
+
+Short Entry: 
+  Condition 1: Rolling 50-period Z-Score of daily close is greater than 2.2
+  Condition 2: Current daily volume is greater than 30-period average volume
+  Condition 3: 14-period ATR is greater than its 10-period moving average
+
+Filters: 
+  Volume confirmation active via 30-period volume moving average comparison
+  Volatility expansion filter active via 14-period ATR vs 10-period ATR average
+
+Risk & Exit: 
+  Take Profit: Exit when price reverts and touches the 50-period simple moving average (mean)
+  Stop Loss: Stop loss set at Entry price minus (1.0 * 14-period ATR) for longs, Entry price plus (1.0 * 14-period ATR) for shorts
+  Invalidation: Exit immediately if price closes beyond 3.2 standard deviations for two consecutive bars
